@@ -21,6 +21,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Show temporary Windows runner information
+        shell: pwsh
+        run: |
+          $publicIp = (Invoke-RestMethod -Uri "https://api.ipify.org" -TimeoutSec 15).ToString()
+          "Runner name: $env:RUNNER_NAME"
+          "Windows user: $env:USERNAME"
+          "OS: $([System.Environment]::OSVersion.VersionString)"
+          "Temporary runner public IP: $publicIp"
+          "RDP: Not enabled; GitHub-hosted runner is temporary and is not a VPS."
+
       - name: Check project files
         shell: pwsh
         run: |
