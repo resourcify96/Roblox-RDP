@@ -14,8 +14,8 @@ if (-not $winget) {
 }
 
 # Enable Remote Desktop and require Network Level Authentication.
-Set-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server" -Name "fDenyTSConnections" -Value 0
-Set-ItemProperty -Path "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp" -Name "UserAuthentication" -Value 1
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name "UserAuthentication" -Value 1
 
 # Do not expose RDP to the public internet. Permit only Tailscale IPv4 peers.
 Get-NetFirewallRule -DisplayName "Roblox-RDP-Tailscale-TCP" -ErrorAction SilentlyContinue | Remove-NetFirewallRule
