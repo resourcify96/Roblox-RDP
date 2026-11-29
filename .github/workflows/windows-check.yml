@@ -1,0 +1,54 @@
+name: Windows Project Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "rdp/**"
+      - "README.md"
+      - ".github/workflows/windows-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        shell: pwsh
+        run: |
+          $required = @("README.md", "src")
+          foreach ($item in $required) {
+            if (-not (Test-Path $item)) {
+              throw "Required project item is missing: $item"
+            }
+          }
+          $luaFiles = @(Get-ChildItem -Path src -Filter *.lua -File -Recurse -ErrorAction SilentlyContinue)
+          if ($luaFiles.Count -eq 0) {
+            throw "No Lua source files were found in src."
+          }
+          Write-Host "Project check passed. Found $($luaFiles.Count) Lua source file(s)."
+
+      - name: Package project files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path output | Out-Null
+          $items = @("README.md", "src", "rdp")
+          $existing = $items | Where-Object { Test-Path $_ }
+          Compress-Archive -Path $existing -DestinationPath "output/Roblox-RDP-project.zip" -Force
+          Get-Item "output/Roblox-RDP-project.zip" | Select-Object Name, Length
+
+      - name: Upload project archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roblox-RDP-project
+          path: output/Roblox-RDP-project.zip
+          if-no-files-found: error
+          retention-days: 7
