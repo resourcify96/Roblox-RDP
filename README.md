@@ -1,17 +1,12 @@
-# Roblox-RDP — RYO CITY RP
+# ECHO (صدى) — Roblox co-op horror prototype
 
-Starter Roblox Studio map generator.
+## Scripts
+- `src/MapGenerator.server.lua`: dark city, buildings, bell tower, spawn and five bells.
+- `src/EchoGameplay.server.lua`: team roles, bell collection, sound pulse events and round timer.
+- `src/EchoMonster.server.lua`: articulated blind monster built from Parts and Motor6D joints; listens for sound positions and uses procedural idle/listen/chase/ambush/attack motion.
 
-## Install
-1. Open Roblox Studio and create a new Baseplate experience.
-2. In Explorer, open **ServerScriptService**.
-3. Insert a **Script** and paste the contents of `src/MapGenerator.server.lua`.
-4. Press **Play**. The town is generated automatically.
+## Install in Roblox Studio
+Create three Scripts in ServerScriptService and paste the matching source files. Name them `MapGenerator`, `EchoGameplay`, and `EchoMonster`. Keep all enabled and press Play. Run MapGenerator and EchoGameplay before EchoMonster (the monster waits for the gameplay signal).
 
-## Included
-- Central roads and lane markings
-- Hospital, police station, school, mall, cafe and fire station
-- Small park and fountain
-- Trees, street lamps and spawn point
-
-This is a starter blockout made from built-in Roblox Parts. Replace or decorate buildings and add roleplay systems as the project grows.
+## Honest status
+This is an untested prototype. Monster geometry is Part-based, not a high-detail imported mesh. Animation is procedural and requires no animation asset IDs. Audio assets have not been uploaded; do not invent SoundIds. Studio testing, mobile performance checks, multiplayer balancing, and client HUD work remain.
